@@ -1,0 +1,14 @@
+[
+  {
+    "action_id": "ACT-79BBC672",
+    "timestamp": "2026-05-13T09:13:28.260675Z",
+    "event": "apply",
+    "summary": "Applied make_good_invoice for C-1001"
+  },
+  {
+    "action_id": "ACT-65A5C65B",
+    "timestamp": "2026-05-13T09:14:47.661081Z",
+    "event": "apply",
+    "summary": "Applied make_good_invoice for C-1010"
+  }
+]

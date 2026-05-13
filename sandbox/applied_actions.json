@@ -1,0 +1,38 @@
+[
+  {
+    "action_id": "ACT-79BBC672",
+    "timestamp": "2026-05-13T09:13:28.260675Z",
+    "draft": {
+      "draft_id": "DR-48C5F7C3",
+      "action_type": "make_good_invoice",
+      "target_id": "C-1001",
+      "amount": 8000.0,
+      "currency": "USD",
+      "reason": "Recover missed revenue for 2025-09: No invoice found for active monthly billing period 2025-09.",
+      "payload": {
+        "finding_id": "F-DD947E6F",
+        "period": "2025-09"
+      },
+      "status": "proposed"
+    },
+    "status": "applied"
+  },
+  {
+    "action_id": "ACT-65A5C65B",
+    "timestamp": "2026-05-13T09:14:47.661081Z",
+    "draft": {
+      "draft_id": "DR-F4CC9E98",
+      "action_type": "make_good_invoice",
+      "target_id": "C-1010",
+      "amount": 20000.0,
+      "currency": "USD",
+      "reason": "Recover missed revenue for Annual: Net billed amount differs from the expected annual/contract plan amount.",
+      "payload": {
+        "finding_id": "F-0BF570EB",
+        "period": "Annual"
+      },
+      "status": "proposed"
+    },
+    "status": "applied"
+  }
+]

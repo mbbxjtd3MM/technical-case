@@ -1,0 +1,26 @@
+[
+  {
+    "invoice_id": "INV-MG-001",
+    "plan_id": "C-1001",
+    "amount": 8000.0,
+    "currency": "USD",
+    "reason": "Recover missed revenue for 2025-09: No invoice found for active monthly billing period 2025-09.",
+    "payload": {
+      "finding_id": "F-DD947E6F",
+      "period": "2025-09"
+    },
+    "status": "drafted_in_sandbox"
+  },
+  {
+    "invoice_id": "INV-MG-002",
+    "plan_id": "C-1010",
+    "amount": 20000.0,
+    "currency": "USD",
+    "reason": "Recover missed revenue for Annual: Net billed amount differs from the expected annual/contract plan amount.",
+    "payload": {
+      "finding_id": "F-0BF570EB",
+      "period": "Annual"
+    },
+    "status": "drafted_in_sandbox"
+  }
+]

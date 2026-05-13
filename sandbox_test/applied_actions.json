@@ -1,0 +1,20 @@
+[
+  {
+    "action_id": "ACT-8999C676",
+    "timestamp": "2026-05-13T09:08:54.280550Z",
+    "draft": {
+      "draft_id": "DR-4CB3FE83",
+      "action_type": "make_good_invoice",
+      "target_id": "C-1010",
+      "amount": 20000.0,
+      "currency": "USD",
+      "reason": "Recover missed revenue for Annual: Net billed amount differs from the expected annual/contract plan amount.",
+      "payload": {
+        "finding_id": "F-8038F40A",
+        "period": "Annual"
+      },
+      "status": "proposed"
+    },
+    "status": "applied"
+  }
+]
