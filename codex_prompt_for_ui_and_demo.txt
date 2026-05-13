@@ -1,0 +1,104 @@
+You are working in a repository for the challenge 'AI Engineer Technical Challenge – The Revenue Leakage Agent'.
+
+The repository already contains:
+- `AI Engineer Technical Challenge – The Revenue Leakage Agent (3).pdf`
+- `readme.md`
+- `billing_plans.json`
+- `invoices.json`
+- `credit_memos.json`
+- `exchange_rates.json`
+- `candidate_prompts.md`
+- `revenue_leakage_agent_schema_fixed.py`
+
+Your task is to implement the missing demo pieces without over-engineering.
+
+## Goal
+Build a minimal, runnable chat UI that demonstrates the backend agent and the required human-in-the-loop workflow.
+
+## Important constraints
+- Keep the backend logic deterministic. Do not make the core demo depend on any external LLM API.
+- It is okay to add optional support for an OpenAI-compatible endpoint later, but the app must work without one.
+- Do not rewrite the backend unless needed for import stability or a small bug fix.
+- The challenge requires a chat interface and approval-gated actions written to sandbox JSON.
+- The backend file `revenue_leakage_agent_schema_fixed.py` is the source of truth for agent logic.
+
+## What to build
+Create:
+1. `app.py` using Streamlit
+2. `requirements.txt`
+3. optionally `README_UI.md`
+
+## App requirements
+### Initialization
+- Import `build_agent` from `revenue_leakage_agent_schema_fixed.py`
+- Let the user configure:
+  - data directory (default `./data`)
+  - sandbox directory (default `./sandbox`)
+- Add buttons:
+  - `Reload agent`
+  - `Reset conversation`
+
+### Chat UX
+- Use `st.chat_message` and `st.chat_input`
+- Maintain session state for:
+  - `agent`
+  - `messages`
+  - `data_dir`
+  - `sandbox_dir`
+- When the user sends a message:
+  - append the user message to the chat history
+  - call `agent.respond(user_message)`
+  - append the agent response
+  - render both in the UI
+
+### Sidebar / observability
+Show a compact sandbox viewer for:
+- `audit_log.json`
+- `applied_actions.json`
+- `make_good_invoices.json`
+- `issued_credit_memos.json`
+- `plan_amendments.json`
+
+The viewer can simply render JSON in expanders.
+
+### Suggested prompt buttons
+Add buttons that send these messages:
+- `Investigate plan C-1001`
+- `Investigate plan C-1007-A1`
+- `Investigate plan C-1010`
+- `Why?`
+- `Propose a make-good invoice`
+- `Propose a plan amendment`
+
+### Demo flow that must work
+- Investigate a plan
+- Ask why
+- Propose an action
+- Approve it with `Yes`
+- See the sandbox files update
+- Roll back an action by id
+
+## Backend assumptions
+The backend already supports:
+- stateful conversation
+- investigation
+- evidence explanation
+- proposal drafting
+- approval gating
+- apply
+- rollback
+
+## Nice-to-have
+If you want to add optional LLM support:
+- make it strictly optional
+- read `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `OPENAI_MODEL` from env
+- only use it for conversational polish or routing, never for billing arithmetic
+- do not break the deterministic default path
+
+## Output
+Please implement the files directly and keep the code simple, readable, and demo-focused.
+Also add a short README section showing how to run:
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```

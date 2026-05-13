@@ -1,0 +1,19 @@
+Info about the task
+Objective
+Your goal is to build a stable, stateful, and conversational AI agent capable of investigating billing anomalies, answering complex questions, and performing corrective actions within a sandbox environment.
+This is not a fixed pipeline; the agent must maintain context across a natural dialogue, allowing for follow-up questions and iterative investigations.
+The Scenario: Revenue Leakage Investigation
+You will be provided with two data sources: Billing Plans and Invoices.
+Investigation: The agent must identify anomalies between these two files. You will need to determine the correct logic to match records (via ID).
+Remediation: The agent must propose specific corrective actions for identified issues, such as:
+Issuing a "Make Good" Invoice.
+Creating a Credit Memo.
+Proposing a Plan Amendment.
+Execution (Human-in-the-loop): The agent must apply these actions to a writable JSON sandbox.
+Crucial: No action should be performed without explicit human approval within the chat. Once the user approves a proposal, the agent updates the sandbox.
+Core Functional Requirements
+Conversational & Stateful: The agent must use a graph-based or stateful architecture (not a linear script). It should remember previous interactions and adapt its approach based on the conversation flow.
+Explainability: The agent must be able to cite evidence or show calculations to justify its findings and actions.
+Knowledge Base: The agent should be able to answer general questions about the billing plans, invoices, and revenue leakage logic provided in the repository's "Key Concepts."
+Technical Guidelines & Tools
+AI-Assisted Productivity: We encourage you to use any AI tools at your disposal (Cursor, Claude Code, ChatGPT, etc.). The goal is to see how effectively you can leverage these models to ship a complex, functional prototype within the time limit.

@@ -1,2 +1,5 @@
 # Ignore prompts file
 prompts.md
+__pycache__/
+*.pyc
+.~lock*
