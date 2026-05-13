@@ -1047,13 +1047,26 @@ class RevenueLeakageAgent:
 # ------------------------------------------------------------
 
 
-def build_agent(data_dir: str, sandbox_dir: str) -> RevenueLeakageAgent:
+def build_agent(data_dir: str, sandbox_dir: str, mode: str = "classic"):
     repo = BillingRepository(Path(data_dir), Path(sandbox_dir))
-    return RevenueLeakageAgent(repo)
+    base_agent = RevenueLeakageAgent(repo)
+    if mode == "langgraph":
+        try:
+            from langgraph_agent import LangGraphRevenueLeakageAgent
+        except ImportError as exc:
+            raise RuntimeError(
+                "LangGraph mode requires the langgraph and langchain-openai packages to be installed."
+            ) from exc
+
+        if not os.getenv("OPENAI_API_KEY"):
+            raise RuntimeError("LangGraph mode requires OPENAI_API_KEY to be set.")
+
+        return LangGraphRevenueLeakageAgent(base_agent)
+    return base_agent
 
 
 def run_cli(args: argparse.Namespace) -> None:
-    agent = build_agent(args.data_dir, args.sandbox_dir)
+    agent = build_agent(args.data_dir, args.sandbox_dir, mode=args.agent_mode)
     if args.message:
         print(agent.respond(args.message))
         return
@@ -1075,6 +1088,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--data-dir", default=str(Path.cwd() / "data"), help="Directory containing billing_plans.json, invoices.json, credit_memos.json, and exchange_rates.json")
     parser.add_argument("--sandbox-dir", default=str(Path.cwd() / "sandbox"), help="Directory for writable sandbox JSON files")
     parser.add_argument("--message", default=None, help="Single-turn message for quick testing")
+    parser.add_argument(
+        "--agent-mode",
+        default=os.getenv("AGENT_MODE", "classic"),
+        choices=["classic", "langgraph"],
+        help="Run the deterministic classic agent or the LangGraph/OpenAI-routed agent.",
+    )
     return parser.parse_args()
 
 
