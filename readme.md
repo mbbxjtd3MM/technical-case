@@ -103,6 +103,47 @@ Notice how the agent:
 
 ---
 
+## Running The Prototype
+
+### Classic mode
+This is the default mode. It is rule-based and does not require an LLM API key.
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Or for the CLI:
+
+```bash
+python revenue_leakage_agent_schema_fixed.py --agent-mode classic
+```
+
+### LangGraph mode
+An optional LangGraph/OpenAI wrapper is available on the `feature/langgraph-agent` branch.
+
+Requirements:
+- `OPENAI_API_KEY` must be set
+- Optional: `OPENAI_MODEL` to override the default model
+- `AGENT_MODE=langgraph` or `--agent-mode langgraph`
+
+Example:
+
+```bash
+export OPENAI_API_KEY=your_key_here
+export AGENT_MODE=langgraph
+streamlit run app.py
+```
+
+Or for the CLI:
+
+```bash
+export OPENAI_API_KEY=your_key_here
+python revenue_leakage_agent_schema_fixed.py --agent-mode langgraph
+```
+
+---
+
 ## AI Tool Usage Tracking
 **Important:** Document all AI tool prompts used during this challenge in `candidate_prompts.md`. This includes:
 - ChatGPT, Claude, GitHub Copilot, Cursor, or any other AI tools
